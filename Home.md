@@ -6,10 +6,10 @@ LendLoop je platforma za lokalno deljenje in začasno izposojo predmetov znotraj
 
 ## Dokumentacija
 
-* [Projektne specifikacije](Project-Specifications)
-* [Navodila za namestitev in prijavo v sistem](Installation-and-Login)
-* [Ključni primeri uporabe](Use-Cases)
-* [Dokumentacija izvedenih lastnosti](Feature-Documentation)
+* [[Projektne specifikacije|Project-Specifications]]
+* [[Navodila za namestitev in prijavo v sistem|Installation-and-Login]]
+* [[Ključni primeri uporabe|Use-Cases]]
+* [[Dokumentacija izvedenih lastnosti|Feature‐Documentation]]
 
 ## Izvorna koda
 
