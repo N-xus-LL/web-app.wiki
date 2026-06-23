@@ -1,18 +1,18 @@
 # LendLoop wiki
 
-## Kratek opis projekta
+## Project Overview
 
-LendLoop je platforma za lokalno deljenje in začasno izposojo predmetov znotraj skupnosti. Uporabniki lahko v sistem dodajo predmete (npr. orodje, kolesa ali elektronsko opremo), ki so nato prikazani na geo zemljevidu. Drugi uporabniki lahko te predmete rezervirajo ali si jih izposodijo za določen čas. Sistem vodi evidenco transakcij in zgodovine izposoje, pri čemer se za transparentnost uporablja blockchain tehnologija.
+LendLoop is a platform for local item sharing and temporary lending within a community. Users can add items to the system (such as tools, bicycles, or electronic equipment), which are then displayed on an interactive map. Other users can browse available items, make reservations, and borrow them for a period of time. The system maintains records of transactions and lending history, while blockchain technology is used to ensure transparency and traceability of lending activities.
 
-## Dokumentacija
+## Documentation
 
-* [[Projektne specifikacije|Project‐Specifications]]
-* [[Navodila za namestitev in prijavo v sistem|Installation‐and‐Login]]
-* [[Ključni primeri uporabe|Use‐Cases]]
-* [[Dokumentacija izvedenih lastnosti|Feature‐Documentation]]
+* [[Project Specifications|Project‐Specifications]]
+* [[Installation and Login|Installation‐and‐Login]]
+* [[Use Cases|Use‐Cases]]
+* [[Feature Documentation|Feature‐Documentation]]
 
-## Izvorna koda
+## Source code
 
-Spletna aplikacija: https://github.com/N-xus-LL/web-app.git
+Web application: https://github.com/N-xus-LL/web-app.git
 
-Namizna aplikacija: https://github.com/N-xus-LL/LL-Desktop-app.git
+Desktop application: https://github.com/N-xus-LL/LL-Desktop-app.git
