@@ -1,87 +1,107 @@
-# Izvedene lastnosti
+# Feature Documentation
 
-## Spletna aplikacija
+## Table of Contents
 
-### Avtentikacija uporabnika
+### Web Application
+- [User Authentication](#user-authentication)
+- [User Profile Management](#user-profile-management)
+- [REST API](#rest-api)
+- [Item Search and Filtering](#item-search-and-filtering)
+- [Item Lending](#item-lending)
+- [Map Visualization](#map-visualization)
+- [Statistics Visualization](#statistics-visualization)
 
-#### Namen
+### Desktop Application
+- [Data Parsing](#data-parsing)
+- [Data Generator](#data-generator)
 
-Funkcionalnost omogoča varno registracijo, prijavo in odjavo uporabnikov.
+## Web Application
 
-#### Implementacija
+### User Authentication
 
-Registracija poteka preko obrazca. Podatke validira zaledni del in ustvari novega uporabnika.
+#### Purpose
 
-Uporabnik se prijavi z uporabniškim imenom/email-om in geslom, ki jih preveri zaledni del. Po uspešni prijavi sistem uporabniku dodeli JWT žeton, ki se uporablja za avtentikacijo nadaljnjih zahtevkov. Dostop do nekaterih strani je možno samo prijavljenim uporabnikom. Ob odjavi se avtentikacijski žeton odstrani in uporabnik izgubi dostop do teh strani.
+This feature provides secure user registration, login, and logout functionality.
 
-Gesla se v podatkovni bazi ne shranjujejo kot besedilo, temveč so hashirana.
+#### Implementation
 
-#### Uporaba
+Registration is performed through a registration form. Submitted data is validated by the backend, which then creates a new user account.
 
-Registracija
+Users can log in using either their username or email address together with their password. Credentials are validated by the backend. After a successful login, the system issues a JWT token that is used to authenticate subsequent requests. Certain pages and functionalities are accessible only to authenticated users.
 
-* Uporabnik odpre spustni meni "Menu" in izbere "Register"
-* Izpolni polja za uporabniško ime, email, geslo, ime in priimek
-* Se registrira
+When a user logs out, the authentication token is removed and access to protected resources is revoked.
 
-Prijava
+Passwords are not stored as plain text in the database. Instead, password hashes are stored.
 
-* Uporabnik odpre spustni meni "Menu" in izbere "Login"
-* Vstavi uporabniško ime/email in geslo
-* Se prijavi
+#### Usage
 
-### Upravljanje uporabniških profilov
+Registration
 
-#### Namen
+* Open the Menu dropdown and select Register.
+* Enter a username, email address, password, first name, and last name.
+* The system validates the submitted information.
+* After successful registration, the user is redirected to the Login page.
 
-Funkcionalnost omogoča uporabnikom, da lahko vidijo in spreminjajo svoj uporabniški profil. Uporabnik lahko spremeni svoje ime in priimek, uporabniško ime, email in geslo. Svoj uporabniški račun lahko tudi izbriše.
+Login
 
-#### Implementacija
+* Open the Menu dropdown and select Login.
+* Enter a username/email address and password.
+* The system validates the submitted credentials.
+* After a successful login, the user is redirected to the home page.
+* The user can log out at any time through the user menu.
 
-Stran za upravljanje s profilom je implementirana v knjižnici React. Omogočeno je spremenjanje imena, priimka, uporabniškega imena, email-a in gesla s pomočjo obrazcev. Ko uporabnik poskusi izbrisati svoj profil se pojavi okno, ki prosi za potrditev.
+### User Profile Management
 
-Shranjevanje sprememb in brisanje profila se izvaja preko REST API klicev na zaledni sistem. Pred shranjevanjem sprememb sistem preveri veljavnost vnesenih podatkov. Informacije o uporabniku se dinamično posodobijo po spremembi.
+#### Purpose
 
-#### Uporaba
+This feature allows users to view and modify their profile information. Users can update their first name, last name, username, email address, and password. They may also permanently delete their account.
 
-* Uporabnik odpre spustni meni "Menu" in izbere "Profile"
-* Izpolni vsa polja, ki jih želi spremeniti
-* Shrani spremembe profila
-* Po potrebi zbriše svoj profil
+#### Implementation
+
+The profile management page is implemented using React. Profile information can be modified through a set of forms. When a user attempts to delete their account, a confirmation dialog is displayed.
+
+Profile updates and account deletion are performed through REST API requests to the backend. Before changes are saved, the system validates the submitted information. User data is updated dynamically after successful changes.
+
+#### Usage
+
+* Open the Menu dropdown and select Profile.
+* Modify any profile fields as needed.
+* Save the changes.
+* Delete the account if necessary.
 
 ### REST API
 
-### Iskanje in filtriranje predmetov
+### Item Search and Filtering
 
-#### Namen
+#### Purpose
 
-Funkcionalnost omogoča uporabnikom, da iščejo predmete glede na ime in lokacijo. Uporabnik lahko poišče najbližji predmet ali vse predmete v določeni oddaljenosti od izbrane lokacije. Rezultate je mogoče prikazati tudi na zemljevidu.
+This feature allows users to search for items based on name and location. Users can search for the nearest available item or all items within a specified distance from a selected location. Search results can also be displayed on the map.
 
-#### Implementacija
+#### Implementation
 
-Stran za iskanje predmetov je implementirana v knjižnici React. Seznam predmetov se dinamično posodablja glede na izbrane filtre.
+The item search page is implemented using React. The item list updates dynamically according to the selected filters.
 
-Filtriranje po imenu se izvaja na strani odjemalca, medtem ko se prostorska iskanja izvajajo preko REST API klicev na zaledni sistem. Sistem omogoča iskanje najbližjega predmeta od izbrane lokacije ter iskanje vseh predmetov znotraj podanega radija.
+Filtering by name is performed on the client side, while location-based searches are performed through REST API requests to the backend. The system supports finding the nearest item to a selected location as well as finding all items within a specified radius.
 
-Rezultate iskanja je mogoče prenesti tudi na stran z zemljevidom, kjer se prikažejo samo predmeti, ki ustrezajo trenutno izbranim kriterijem.
+Search results can be transferred to the map page, where only items matching the current search criteria are displayed.
 
-#### Uporaba
+#### Usage
 
-* Uporabnik odpre stran "Items"
-* Po želji filtrira predmete po imenu
-* Izbere lokacijo z vnosom naslova ali uporabo trenutne lokacije
-* Določi radij iskanja
-* Izvede iskanje najbližjega predmeta ali iskanje vseh predmetov v okolici
-* Po potrebi prikaže rezultate na zemljevidu
+* Open the Items page.
+* Optionally filter items by name.
+* Select a location by entering an address or using your current location.
+* Specify a search radius.
+* Search for the nearest item or all items within the selected area.
+* Optionally display the results on the map.
 
-### Izposoja predmeta
+### Item Lending
 
-### Prikaz na zemljevidu
+### Map Visualization
 
-### Vizualizacija statistike
+### Statistics Visualization
 
-## Namizna aplikacija
+## Desktop Application
 
-### Parsanje podatkov
+### Data Parsing
 
-### Generator podatkov
+### Data Generator
