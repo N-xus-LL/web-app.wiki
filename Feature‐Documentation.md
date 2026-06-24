@@ -7,7 +7,8 @@
 - [User Profile Management](#user-profile-management)
 - [REST API](#rest-api)
 - [Item Search and Filtering](#item-search-and-filtering)
-- [Item Lending](#item-lending)
+- [Item Management](#item-management)
+- [Lending System](#lending-system)
 - [Map Visualization](#map-visualization)
 - [Statistics Visualization](#statistics-visualization)
 
@@ -118,7 +119,82 @@ Search results can be transferred to the map page, where only items matching the
 * Search for the nearest item or all items within the selected area.
 * Optionally display the results on the map.
 
-### Item Lending
+### Item Management
+
+#### Purpose
+
+This feature allows users to create, view, edit and delete items.
+
+#### Implementation
+
+Users can create a new item through a dedicated item creation form. Submitted data is validated and sent to the backend through the REST API. Only logged in users can create items.
+
+An item can be edited by viewing it and selecting Edit Item. Items can also be deleted. When a user attempts to delete an item, a confirmation dialog is displayed. Only the owner of the item can edit and delete it.
+
+Users can see their listed items on the My Items page. The items of other users can be seen on their user page.
+
+The item management interface is implemented using React and communicates with the backend through REST API requests.
+
+#### Usage
+
+Creating an item
+
+* Open the Items page or My items page.
+* Select Create Item.
+* Fill the required fields.
+* Confirm.
+
+Editing an item
+
+* Open the Items page or My items page.
+* View one of your items.
+* Select Edit Item.
+* Modify the fields as needed.
+* Save the changes.
+
+Deleting an item
+
+* Open the Items page or My items page.
+* Select Delete.
+* Confirm.
+
+### Lending System
+
+#### Purpose
+
+This feature allows users to borrow available items from other users. Borrowing an item creates a new loan transaction within the system. The item is stored in a locker at an agreed upon location. After it is used the item is then returned by the borrower, which completes the loan.
+
+#### Implementation
+
+Listed items can be borrowed. This creates a new loan record stored in the database.
+
+The borrower can send a borrow request to the item owner, optionally including a message. The lender can accept or deny the request. After a request is accepted, the system recommends suitable lockers using several criteria, such as proximity to the lender and borrower and the dimensions of the selected item. After deciding on a locker the item is then stored.
+
+The borrower retrieves the item from the selected locker and returns it to the same location after use. The lender confirms the return and records the condition of the item, completing the loan. Loans may also be cancelled before completion.
+
+Locker recommendations are implemented using a domain specific language (DSL) used by the backend. Available locker locations are displayed on a map during the selection process.
+
+The current loan status can be seen on the Loans page. It also shows all past loans. The Loans page is implemented using React.
+
+#### Usage
+
+Borrowing an item
+
+* Open the Items page.
+* View the desired item.
+* Optionally add a message.
+* Send a borrow request.
+* Wait for the lender to accept the request.
+* Pick up the item and set the loan status to active.
+* After use set the loan status to returned.
+
+Lending an item
+
+* Open the Loans page.
+* Accept a borrow request.
+* Propose a suitable locker.
+* Wait for the item to be picked up.
+* Retrieve the returned item, select the item condition and confirm the return.
 
 ### Map Visualization
 
