@@ -168,7 +168,7 @@ This feature allows users to borrow available items from other users. Borrowing 
 
 Listed items can be borrowed. This creates a new loan record stored in the database.
 
-The borrower can send a borrow request to the item owner, optionally including a message. The lender can accept or deny the request. After a request is accepted, the system recommends suitable lockers using several criteria, such as proximity to the lender and borrower and the dimensions of the selected item. After deciding on a locker the item is then stored.
+The borrower can send a borrow request to the item owner, optionally including a message. After the lender accepts the request, the system recommends suitable lockers using several criteria, such as proximity to the lender and borrower and the dimensions of the selected item. After deciding on a locker the item is then stored.
 
 The borrower retrieves the item from the selected locker and returns it to the same location after use. The lender confirms the return and records the condition of the item, completing the loan. Loans may also be cancelled before completion.
 
@@ -185,20 +185,61 @@ Borrowing an item
 * Optionally add a message.
 * Send a borrow request.
 * Wait for the lender to accept the request.
-* Pick up the item and set the loan status to active.
-* After use set the loan status to returned.
+* Pick up the item and set the loan status to active on the Loans page.
+* After use return the item and set the loan status to returned.
 
 Lending an item
 
 * Open the Loans page.
-* Accept a borrow request.
-* Propose a suitable locker.
+* View the borrow request by selecting Manage.
+* Propose a suitable meeting point.
 * Wait for the item to be picked up.
 * Retrieve the returned item, select the item condition and confirm the return.
 
 ### Map Visualization
 
+#### Purpose
+
+This feature allows users to see items and locations on an interactive map.
+
+#### Implementation
+
+The map is implemented using React Leaflet, which is based on the Leaflet JavaScript library.
+
+The map displays items, locations and the user's current location, all of which are updated dynamically. Access to location services must be enabled to display the user's position.
+
+Different marker types are represented using distinct colors. Users can view additional information about items and locations directly on the map, including names and descriptions. Selecting an item provides a link to its detailed information page.
+
+The map supports filtering by item name and allows users to enable or disable different map layers.
+
+The map can be accessed without authentication.
+
+#### Usage
+
+* Open the Map page.
+* Filter the map if needed.
+* Select an item.
+
 ### Statistics Visualization
+
+#### Purpose
+
+This feature allows users to review their statistics using data visualizations. Users can view information about their items and loans using data charts.
+
+#### Implementation
+
+The Statistics page provides users with an overview of information related to their items, loans, and reputation. Data charts are used to present this information in a more intuitive manner.
+
+Item condition statistics are displayed using a bar chart. Loan statistics for both lending and borrowing activities are displayed using donut charts, while the ratio of active and completed loans is presented using a pie chart.
+
+Each chart includes a legend explaining the displayed categories. If no data is available, the chart displays a "No Data" message instead.
+
+Data visualizations are implemented using the D3.js JavaScript library.
+
+#### Usage
+
+* Open the Menu dropdown and select Statistics.
+* View your statistics.
 
 ## Desktop Application
 
