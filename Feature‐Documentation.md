@@ -71,6 +71,30 @@ Profile updates and account deletion are performed through REST API requests to 
 
 ### REST API
 
+#### Purpose
+
+The backend provides a REST API that serves as the central communication layer between the web application, the desktop application, and the database. It is responsible for handling business logic and ensuring secure and structured access to system data.
+
+#### Implementation
+
+The REST API is implemented in Kotlin using the Ktor framework. It communicates with a PostgreSQL database and exchanges data in JSON format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
+
+The API provides functionality for user management, item management, and the lending system. Authentication is handled using JWT tokens.
+
+The API also supports location-based queries using PostGIS, allowing retrieval of items based on proximity. It supports finding the nearest item or items within a defined radius.
+
+The desktop application uses the API for administrative operations such as creating, updating, and removing records. The web frontend uses the API to display and manage user-facing data and functionality.
+
+#### Usage
+
+The following examples illustrate typical API usage:
+
+* POST /users/login - Used to log in users. Provides user authentication and JWT token generation.
+* GET /items - Retrieves all items.
+* POST /items - Creates a new item.
+* GET /items/nearby - Retrieves all items within a certain geographical location.
+* POST /api/loans/{loanId}/cancel - Cancels a loan.
+
 ### Item Search and Filtering
 
 #### Purpose
