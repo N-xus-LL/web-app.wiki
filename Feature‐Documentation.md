@@ -13,7 +13,8 @@
 - [Statistics Visualization](#statistics-visualization)
 
 ### Desktop Application
-- [Data Parsing](#data-parsing)
+- [Database Management](#database-management)
+- [Web Scraping](#web-scraping)
 - [Data Generator](#data-generator)
 
 ## Web Application
@@ -243,6 +244,68 @@ Data visualizations are implemented using the D3.js JavaScript library.
 
 ## Desktop Application
 
-### Data Parsing
+### Database Management
+
+#### Purpose
+
+This feature allows administrators to view, create, edit and delete data stored in the database.
+
+#### Implementation
+
+Administrators can view and manage records related to users, items, loans and locations stored in the database. New records can be created through dedicated forms that collect the required information. All editable fields of a record can be edited. Data records can be deleted.
+
+The desktop application supports searching by name for users, items and locations. Loans can be searched for by their UUID and filtered by status. Users, items and loans can be organized by newest or oldest.
+
+The database management screen is implemented using Kotlin. Access to the backend API is required for database management operations.
+
+#### Usage
+
+* Open the screen labeled Podatki.
+* Select the desired tab.
+* Filter the list if needed.
+* Add a new record if needed.
+* Update a record if needed.
+* Delete records if necessary.
+
+### Web Scraping
+
+#### Purpose
+
+This feature allows administrators to parse data from external sources and edit it before adding it to the database. It is used to collect realistic data that can be used as test data within the system.
+
+#### Implementation
+
+Administrators can scrape data from the internet, view the results, edit them and add them to the database.
+
+The application retrieves item information through the Bolha API and location information through the Overpass API. Parsing is done using the jsoup Java library.
+
+The data scraping screen is implemented using Kotlin. Internet access is required for web scraping functionality. Access to the backend API is required to save the data to the database.
+
+#### Usage
+
+* Open the screen labeled Spletni API.
+* Select the desired tab.
+* Begin parsing data.
+* Edit the data before adding it to the database.
 
 ### Data Generator
+
+#### Purpose
+
+This feature allows administrators to easily generate large quantities of realistic test data and add it to the database.
+
+#### Implementation
+
+Administrators can generate test data for users, items, loans and locations. For generated records that require relationships with existing data, appropriate references are selected automatically.
+
+Items and loans have their own settings for selecting which conditions, damage policies or statuses are to be used in the generating process. Administrators select which data types and the amount of records to be generated.
+
+The data generation screen is implemented using Kotlin. Access to the backend API is required to save the data to the database. Kotlin-faker is used for generating realistic data.
+
+#### Usage
+
+* Open the screen labeled Generator.
+* Select the amount of data records to generate.
+* Select the types of data to generate.
+* Select the desired settings for items and loans.
+* Generate and save the data records.
