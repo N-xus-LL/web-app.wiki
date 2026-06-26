@@ -9,7 +9,7 @@ LendLoop is a platform for local item sharing and temporary lending within a com
 * [[Project Specifications]]
 * [[Installation and Login]]
 * [[Use Cases]]
-* [[Features Documentation]]
+* [[Feature Documentation]]
 
 ## Source Code
 
