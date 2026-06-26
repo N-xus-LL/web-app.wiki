@@ -1,5 +1,3 @@
-# Project Specifications
-
 ## Project Purpose
 
 In modern communities, many items (such as power tools, sports equipment, or books) are used only occasionally and remain unused most of the time. At the same time, other community members may want to borrow such items temporarily but are unable to find them, do not know whom to trust, or consider purchasing a new item too expensive and environmentally unfriendly.
@@ -44,12 +42,6 @@ Main technologies used in the project:
 
 ## System Requirements
 
-### General Requirements
-
-* An active internet connection is required.
-* The system enables communication via REST API architecture.
-* Data is stored in a PostgreSQL relational database.
-
 ### Web Application Requirements
 
 * Supported browsers: Google Chrome, Mozilla Firefox, and Microsoft Edge.
@@ -60,6 +52,6 @@ Main technologies used in the project:
 ### Desktop Application Requirements
 
 * The application supports Windows, Linux, and macOS operating systems.
-* A compatible Kotlin/JVM runtime environment is required.
+* Java Development Kit (JDK) 21 or newer is required.
 * Internet access is required for web scraping functionality.
 * Access to the backend API is required for database management operations.
