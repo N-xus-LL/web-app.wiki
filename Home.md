@@ -9,9 +9,9 @@ LendLoop is a platform for local item sharing and temporary lending within a com
 * [[Project Specifications]]
 * [[Installation and Login]]
 * [[Use Cases]]
-* [[Feature Documentation]]
+* [[Features Documentation]]
 
-## Source code
+## Source Code
 
 * Web application: https://github.com/N-xus-LL/web-app.git
 * Desktop application: https://github.com/N-xus-LL/LL-Desktop-app.git
