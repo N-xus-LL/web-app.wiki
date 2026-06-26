@@ -1,8 +1,6 @@
-# Feature Documentation
+# Table of Contents
 
-## Table of Contents
-
-### Web Application
+## Web Application
 - [User Authentication](#user-authentication)
 - [User Profile Management](#user-profile-management)
 - [REST API](#rest-api)
@@ -12,20 +10,20 @@
 - [Map Visualization](#map-visualization)
 - [Statistics Visualization](#statistics-visualization)
 
-### Desktop Application
+## Desktop Application
 - [Database Management](#database-management)
 - [Web Scraping](#web-scraping)
 - [Data Generator](#data-generator)
 
-## Web Application
+# Web Application
 
-### User Authentication
+## User Authentication
 
-#### Purpose
+### Purpose
 
 This feature provides secure user registration, login, and logout functionality.
 
-#### Implementation
+### Implementation
 
 Registration is performed through a registration form. Submitted data is validated by the backend, which then creates a new user account.
 
@@ -35,7 +33,7 @@ When a user logs out, the authentication token is removed and access to protecte
 
 Passwords are not stored as plain text in the database. Instead, password hashes are stored.
 
-#### Usage
+### Usage
 
 Registration
 
@@ -52,32 +50,32 @@ Login
 * After a successful login, the user is redirected to the home page.
 * The user can log out at any time through the user menu.
 
-### User Profile Management
+## User Profile Management
 
-#### Purpose
+### Purpose
 
 This feature allows users to view and modify their profile information. Users can update their first name, last name, username, email address, and password. They may also permanently delete their account.
 
-#### Implementation
+### Implementation
 
 The profile management page is implemented using React. Profile information can be modified through a set of forms. When a user attempts to delete their account, a confirmation dialog is displayed.
 
 Profile updates and account deletion are performed through REST API requests to the backend. Before changes are saved, the system validates the submitted information. User data is updated dynamically after successful changes.
 
-#### Usage
+### Usage
 
 * Open the Menu dropdown and select Profile.
 * Modify any profile fields as needed.
 * Save the changes.
 * Delete the account if necessary.
 
-### REST API
+## REST API
 
-#### Purpose
+### Purpose
 
 The backend provides a REST API that serves as the central communication layer between the web application, the desktop application, and the database. It is responsible for handling business logic and ensuring secure and structured access to system data.
 
-#### Implementation
+### Implementation
 
 The REST API is implemented in Kotlin using the Ktor framework. It communicates with a PostgreSQL database and exchanges data in JSON format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
 
@@ -87,7 +85,7 @@ The API also supports location-based queries using PostGIS, allowing retrieval o
 
 The desktop application uses the API for administrative operations such as creating, updating, and removing records. The web frontend uses the API to display and manage user-facing data and functionality.
 
-#### Usage
+### Usage
 
 The following examples illustrate typical API usage:
 
@@ -97,13 +95,13 @@ The following examples illustrate typical API usage:
 * GET /items/nearby - Retrieves all items within a certain geographical location.
 * POST /api/loans/{loanId}/cancel - Cancels a loan.
 
-### Item Search and Filtering
+## Item Search and Filtering
 
-#### Purpose
+### Purpose
 
 This feature allows users to search for items based on name and location. Users can search for the nearest available item or all items within a specified distance from a selected location. Search results can also be displayed on the map.
 
-#### Implementation
+### Implementation
 
 The item search page is implemented using React. The item list updates dynamically according to the selected filters.
 
@@ -111,7 +109,7 @@ Filtering by name is performed on the client side, while location-based searches
 
 Search results can be transferred to the map page, where only items matching the current search criteria are displayed.
 
-#### Usage
+### Usage
 
 * Open the Items page.
 * Optionally filter items by name.
@@ -120,13 +118,13 @@ Search results can be transferred to the map page, where only items matching the
 * Search for the nearest item or all items within the selected area.
 * Optionally display the results on the map.
 
-### Item Management
+## Item Management
 
-#### Purpose
+### Purpose
 
 This feature allows users to create, view, edit and delete items.
 
-#### Implementation
+### Implementation
 
 Users can create a new item through a dedicated item creation form. Submitted data is validated and sent to the backend through the REST API. Only logged in users can create items.
 
@@ -136,7 +134,7 @@ Users can see their listed items on the My Items page. The items of other users 
 
 The item management interface is implemented using React and communicates with the backend through REST API requests.
 
-#### Usage
+### Usage
 
 Creating an item
 
@@ -159,13 +157,13 @@ Deleting an item
 * Select Delete.
 * Confirm.
 
-### Lending System
+## Lending System
 
-#### Purpose
+### Purpose
 
 This feature allows users to borrow available items from other users. Borrowing an item creates a new loan transaction within the system. The item is stored in a locker at an agreed upon location. After it is used the item is then returned by the borrower, which completes the loan.
 
-#### Implementation
+### Implementation
 
 Listed items can be borrowed. This creates a new loan record stored in the database.
 
@@ -177,7 +175,7 @@ Locker recommendations are implemented using a domain specific language (DSL) us
 
 The current loan status can be seen on the Loans page. It also shows all past loans. The Loans page is implemented using React.
 
-#### Usage
+### Usage
 
 Borrowing an item
 
@@ -197,13 +195,13 @@ Lending an item
 * Wait for the item to be picked up.
 * Retrieve the returned item, select the item condition and confirm the return.
 
-### Map Visualization
+## Map Visualization
 
-#### Purpose
+### Purpose
 
 This feature allows users to see items and locations on an interactive map.
 
-#### Implementation
+### Implementation
 
 The map is implemented using React Leaflet, which is based on the Leaflet JavaScript library.
 
@@ -215,19 +213,19 @@ The map supports filtering by item name and allows users to enable or disable di
 
 The map can be accessed without authentication.
 
-#### Usage
+### Usage
 
 * Open the Map page.
 * Filter the map if needed.
 * Select an item.
 
-### Statistics Visualization
+## Statistics Visualization
 
-#### Purpose
+### Purpose
 
 This feature allows users to review their statistics using data visualizations. Users can view information about their items and loans using data charts.
 
-#### Implementation
+### Implementation
 
 The Statistics page provides users with an overview of information related to their items, loans, and reputation. Data charts are used to present this information in a more intuitive manner.
 
@@ -237,20 +235,20 @@ Each chart includes a legend explaining the displayed categories. If no data is 
 
 Data visualizations are implemented using the D3.js JavaScript library.
 
-#### Usage
+### Usage
 
 * Open the Menu dropdown and select Statistics.
 * View your statistics.
 
-## Desktop Application
+# Desktop Application
 
-### Database Management
+## Database Management
 
-#### Purpose
+### Purpose
 
 This feature allows administrators to view, create, edit and delete data stored in the database.
 
-#### Implementation
+### Implementation
 
 Administrators can view and manage records related to users, items, loans and locations stored in the database. New records can be created through dedicated forms that collect the required information. All editable fields of a record can be edited. Data records can be deleted.
 
@@ -258,7 +256,7 @@ The desktop application supports searching by name for users, items and location
 
 The database management screen is implemented using Kotlin. Access to the backend API is required for database management operations.
 
-#### Usage
+### Usage
 
 * Open the screen labeled Podatki.
 * Select the desired tab.
@@ -267,13 +265,13 @@ The database management screen is implemented using Kotlin. Access to the backen
 * Update a record if needed.
 * Delete records if necessary.
 
-### Web Scraping
+## Web Scraping
 
-#### Purpose
+### Purpose
 
 This feature allows administrators to parse data from external sources and edit it before adding it to the database. It is used to collect realistic data that can be used as test data within the system.
 
-#### Implementation
+### Implementation
 
 Administrators can scrape data from the internet, view the results, edit them and add them to the database.
 
@@ -281,20 +279,20 @@ The application retrieves item information through the Bolha API and location in
 
 The data scraping screen is implemented using Kotlin. Internet access is required for web scraping functionality. Access to the backend API is required to save the data to the database.
 
-#### Usage
+### Usage
 
 * Open the screen labeled Spletni API.
 * Select the desired tab.
 * Begin parsing data.
 * Edit the data before adding it to the database.
 
-### Data Generator
+## Data Generator
 
-#### Purpose
+### Purpose
 
 This feature allows administrators to easily generate large quantities of realistic test data and add it to the database.
 
-#### Implementation
+### Implementation
 
 Administrators can generate test data for users, items, loans and locations. For generated records that require relationships with existing data, appropriate references are selected automatically.
 
@@ -302,7 +300,7 @@ Items and loans have their own settings for selecting which conditions, damage p
 
 The data generation screen is implemented using Kotlin. Access to the backend API is required to save the data to the database. Kotlin-faker is used for generating realistic data.
 
-#### Usage
+### Usage
 
 * Open the screen labeled Generator.
 * Select the amount of data records to generate.
