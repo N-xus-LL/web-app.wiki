@@ -15,6 +15,7 @@
 - [Web Scraping](#web-scraping)
 - [Data Generator](#data-generator)
 
+
 # Web Application
 
 ## User Authentication
@@ -35,20 +36,21 @@ Passwords are not stored as plain text in the database. Instead, password hashes
 
 ### Usage
 
-Registration
+#### Registration
 
 * Open the Menu dropdown and select Register.
 * Enter a username, email address, password, first name, and last name.
 * The system validates the submitted information.
 * After successful registration, the user is redirected to the Login page.
 
-Login
+#### Login
 
 * Open the Menu dropdown and select Login.
 * Enter a username/email address and password.
 * The system validates the submitted credentials.
 * After a successful login, the user is redirected to the home page.
 * The user can log out at any time through the user menu.
+
 
 ## User Profile Management
 
@@ -68,6 +70,7 @@ Profile updates and account deletion are performed through REST API requests to 
 * Modify any profile fields as needed.
 * Save the changes.
 * Delete the account if necessary.
+
 
 ## REST API
 
@@ -95,6 +98,7 @@ The following examples illustrate typical API usage:
 * GET /items/nearby - Retrieves all items within a certain geographical location.
 * POST /api/loans/{loanId}/cancel - Cancels a loan.
 
+
 ## Item Search and Filtering
 
 ### Purpose
@@ -118,6 +122,7 @@ Search results can be transferred to the map page, where only items matching the
 * Search for the nearest item or all items within the selected area.
 * Optionally display the results on the map.
 
+
 ## Item Management
 
 ### Purpose
@@ -136,14 +141,14 @@ The item management interface is implemented using React and communicates with t
 
 ### Usage
 
-Creating an item
+#### Creating an item
 
 * Open the Items page or My items page.
 * Select Create Item.
 * Fill the required fields.
 * Confirm.
 
-Editing an item
+#### Editing an item
 
 * Open the Items page or My items page.
 * View one of your items.
@@ -151,11 +156,12 @@ Editing an item
 * Modify the fields as needed.
 * Save the changes.
 
-Deleting an item
+#### Deleting an item
 
 * Open the Items page or My items page.
 * Select Delete.
 * Confirm.
+
 
 ## Lending System
 
@@ -177,7 +183,7 @@ The current loan status can be seen on the Loans page. It also shows all past lo
 
 ### Usage
 
-Borrowing an item
+#### Borrowing an item
 
 * Open the Items page.
 * View the desired item.
@@ -187,13 +193,14 @@ Borrowing an item
 * Pick up the item and set the loan status to active on the Loans page.
 * After use return the item and set the loan status to returned.
 
-Lending an item
+#### Lending an item
 
 * Open the Loans page.
 * View the borrow request by selecting Manage.
 * Propose a suitable meeting point.
 * Wait for the item to be picked up.
 * Retrieve the returned item, select the item condition and confirm the return.
+
 
 ## Map Visualization
 
@@ -239,6 +246,7 @@ Data visualizations are implemented using the D3.js JavaScript library.
 
 * Open the Menu dropdown and select Statistics.
 * View your statistics.
+
 
 # Desktop Application
 
