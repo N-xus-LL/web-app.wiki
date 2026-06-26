@@ -15,6 +15,7 @@
 - [Web Scraping](#web-scraping)
 - [Data Generator](#data-generator)
 
+<hr>
 
 # Web Application
 
@@ -22,82 +23,86 @@
 
 ### Purpose
 
-This feature provides secure user registration, login, and logout functionality.
+This feature provides **<u>secure</u> user registration**, **login**, and **logout** functionality.
 
 ### Implementation
 
-Registration is performed through a registration form. Submitted data is validated by the backend, which then creates a new user account.
+Registration is performed through a registration form; submitted data is validated by the **backend**, which then creates a **new user account**.
 
-Users can log in using either their username or email address together with their password. Credentials are validated by the backend. After a successful login, the system issues a JWT token that is used to authenticate subsequent requests. Certain pages and functionalities are accessible only to authenticated users.
+As a common security practice, **password hashes** are stored inside database, and **hash verification** is done upon **logging in procedure**.
 
-When a user logs out, the authentication token is removed and access to protected resources is revoked.
+Users can log in using their own **identifier** (username or email address) and **password**; credentials are validated by the **backend**. After a successful login, the system issues a **JWT token** that is used to authenticate subsequent requests, due to certain pages and functionalities being accessible only to **authenticated users**.
 
-Passwords are not stored as plain text in the database. Instead, password hashes are stored.
+When a user logs out, the **JWT token** is removed and access to protected resources is revoked.
 
 ### Usage
 
 #### Registration
 
-* Open the Menu dropdown and select Register.
-* Enter a username, email address, password, first name, and last name.
-* The system validates the submitted information.
-* After successful registration, the user is redirected to the Login page.
+1. Open the Menu dropdown and select **Register**.
+2. Enter a username, email address, password, first name, and last name.
+3. The system validates the submitted information.
+4. After successful registration, the user is redirected to the **Login** page.
 
 #### Login
 
-* Open the Menu dropdown and select Login.
-* Enter a username/email address and password.
-* The system validates the submitted credentials.
-* After a successful login, the user is redirected to the home page.
-* The user can log out at any time through the user menu.
+1. Open the Menu dropdown and select **Login**.
+2. Enter a username/email address and password.
+3. The system validates the submitted credentials.
+4. After a successful login, the user is redirected to the **Home** page.
+* The user can log out at any time through the **Profile Menu**.
 
+<hr>
 
-## User Profile Management
+## User Profile & Identity Management
 
 ### Purpose
 
-This feature allows users to view and modify their profile information. Users can update their first name, last name, username, email address, and password. They may also permanently delete their account.
+This feature allows users to view and modify their profile information; users can update their **profile information** (first and last name) as well as **identity information** (username, email address, and password) – users can also permanently delete their account.
 
 ### Implementation
 
-The profile management page is implemented using React. Profile information can be modified through a set of forms. When a user attempts to delete their account, a confirmation dialog is displayed.
+The profile management page is implemented using **React**; profile & identity information can be modified through a set of forms – when a user attempts to delete their account, a confirmation dialog is displayed.
 
-Profile updates and account deletion are performed through REST API requests to the backend. Before changes are saved, the system validates the submitted information. User data is updated dynamically after successful changes.
+Profile & identity updates and account deletion are performed through **REST API** requests to the backend; before changes are saved, the system validates the submitted information. User data is updated dynamically after successful changes.
 
 ### Usage
 
-* Open the Menu dropdown and select Profile.
-* Modify any profile fields as needed.
-* Save the changes.
-* Delete the account if necessary.
+1. Open the Menu dropdown and select **Profile**.
+2. Modify any profile fields as needed.
+3. Save the changes.
+* The user can delete the account at any time through the **Profile Menu**.
 
+<hr>
 
 ## REST API
 
 ### Purpose
 
-The backend provides a REST API that serves as the central communication layer between the web application, the desktop application, and the database. It is responsible for handling business logic and ensuring secure and structured access to system data.
+The **backend** provides a **REST API** that serves as the **central communication layer** between the **frontends** (web & desktop applications) and the **database**; it bears responsibility of handling business logic and ensuring secure and structured access to system data.
 
 ### Implementation
 
-The REST API is implemented in Kotlin using the Ktor framework. It communicates with a PostgreSQL database and exchanges data in JSON format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
+**REST API** is implemented in **Kotlin** using the **Ktor framework** – **backend** communicates with a **PostgreSQL** database, and exchanges data with **frontends** in **JSON** format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
 
-The API provides functionality for user management, item management, and the lending system. Authentication is handled using JWT tokens.
+The **API** provides functionality for user management, item management, and the lending system; as aforementioned, **authentication** is handled using **JWT tokens**.
 
-The API also supports location-based queries using PostGIS, allowing retrieval of items based on proximity. It supports finding the nearest item or items within a defined radius.
+The **API** also supports location-based queries using **PostGIS**, allowing retrieval of items based on proximity. It supports finding the nearest item or items within a defined radius.
 
-The desktop application uses the API for administrative operations such as creating, updating, and removing records. The web frontend uses the API to display and manage user-facing data and functionality.
+The **web frontend** uses the **API** to display and manage user-facing data and functionality.
+The **desktop application** uses the **API** for administrative operations such as creating, updating, and removing records. 
 
 ### Usage
 
-The following examples illustrate typical API usage:
+The following examples illustrate common **API** endpoints:
 
-* POST /users/login - Used to log in users. Provides user authentication and JWT token generation.
-* GET /items - Retrieves all items.
-* POST /items - Creates a new item.
-* GET /items/nearby - Retrieves all items within a certain geographical location.
-* POST /api/loans/{loanId}/cancel - Cancels a loan.
+* `POST /users/login` - Used for logging in users; provides **user authentication** and **JWT token** generation.
+* `GET /items` - Retrieves all items.
+* `POST /items` - Creates a new item.
+* `GET /items/nearby` - Retrieves all items within a certain geographical location.
+* `POST /api/loans/{loanId}/cancel` - Cancels a loan.
 
+<hr>
 
 ## Item Search and Filtering
 
@@ -109,19 +114,20 @@ This feature allows users to search for items based on name and location. Users 
 
 The item search page is implemented using React. The item list updates dynamically according to the selected filters.
 
-Filtering by name is performed on the client side, while location-based searches are performed through REST API requests to the backend. The system supports finding the nearest item to a selected location as well as finding all items within a specified radius.
+Filtering by name is performed on the client side, while location-based searches are performed through **REST API** requests to the backend. The system supports finding the nearest item to a selected location as well as finding all items within a specified radius.
 
 Search results can be transferred to the map page, where only items matching the current search criteria are displayed.
 
 ### Usage
 
-* Open the Items page.
-* Optionally filter items by name.
-* Select a location by entering an address or using your current location.
-* Specify a search radius.
-* Search for the nearest item or all items within the selected area.
-* Optionally display the results on the map.
+1. Open the **Items** page.
+2. Optionally filter items by name.
+3. Select a location by entering an address or using your current location.
+4. Specify a search radius.
+5. Search for the nearest item or all items within the selected area.
+6. Optionally display the results on the map.
 
+<hr>
 
 ## Item Management
 
@@ -131,43 +137,46 @@ This feature allows users to create, view, edit and delete items.
 
 ### Implementation
 
-Users can create a new item through a dedicated item creation form. Submitted data is validated and sent to the backend through the REST API. Only logged in users can create items.
+Users can create a new item through a dedicated item creation form – submitted data is validated and sent to the backend through the **REST API**. Only logged in users can create items.
 
-An item can be edited by viewing it and selecting Edit Item. Items can also be deleted. When a user attempts to delete an item, a confirmation dialog is displayed. Only the owner of the item can edit and delete it.
+An item can be edited by viewing it and selecting **Edit Item**; items can also be deleted – when a user attempts to delete an item, a confirmation dialog is displayed.
+Only the owner of the item can edit and delete it.
 
-Users can see their listed items on the My Items page. The items of other users can be seen on their user page.
+Users can see their listed items on the **My Items** page. The items of other users can be seen on their user page.
 
-The item management interface is implemented using React and communicates with the backend through REST API requests.
+The item management interface is implemented using **React** and communicates with the **backend** through **REST API** requests.
 
 ### Usage
 
 #### Creating an item
 
-* Open the Items page or My items page.
-* Select Create Item.
-* Fill the required fields.
-* Confirm.
+1. Open the **Items** page or **My Items** page.
+2. Select **Create Item**.
+3. Fill the required fields.
+4. Confirm.
 
-#### Editing an item
+#### Editing an Item
 
-* Open the Items page or My items page.
-* View one of your items.
-* Select Edit Item.
-* Modify the fields as needed.
-* Save the changes.
+1. Open the **Items** page or **My Items** page.
+2. View one of your items.
+3. Select **Edit**.
+4. Modify the fields as needed.
+5. Save the changes.
 
-#### Deleting an item
+#### Deleting an Item
 
-* Open the Items page or My items page.
-* Select Delete.
-* Confirm.
+1. Open the **Items** page or **My Items** page.
+2. Select **Delete**.
+3. Confirm.
 
+<hr>
 
 ## Lending System
 
 ### Purpose
 
-This feature allows users to borrow available items from other users. Borrowing an item creates a new loan transaction within the system. The item is stored in a locker at an agreed upon location. After it is used the item is then returned by the borrower, which completes the loan.
+This feature allows users to borrow available items from other users.
+Borrowing an item creates a new loan transaction within the system – the item is stored in a locker at an agreed-upon location. After it is used, the item is then returned by the borrower, then the condition of an item is rated by the lender, and thereafter the loan is completed.
 
 ### Implementation
 
@@ -177,30 +186,31 @@ The borrower can send a borrow request to the item owner, optionally including a
 
 The borrower retrieves the item from the selected locker and returns it to the same location after use. The lender confirms the return and records the condition of the item, completing the loan. Loans may also be cancelled before completion.
 
-Locker recommendations are implemented using a domain specific language (DSL) used by the backend. Available locker locations are displayed on a map during the selection process.
+Locker recommendations are implemented using a **domain specific language** (DSL) used by the **backend**. Available locker locations are displayed on a map during the selection process.
 
-The current loan status can be seen on the Loans page. It also shows all past loans. The Loans page is implemented using React.
+The current loan status can be seen on the **Loans** page. It also shows all past loans. The **Loans** page is implemented using **React**.
 
 ### Usage
 
-#### Borrowing an item
+#### Borrowing an Item
 
-* Open the Items page.
-* View the desired item.
-* Optionally add a message.
-* Send a borrow request.
-* Wait for the lender to accept the request.
-* Pick up the item and set the loan status to active on the Loans page.
-* After use return the item and set the loan status to returned.
+1. Open the Items page.
+2. View the desired item.
+3. Optionally add a message.
+4. Send a borrow request.
+5. Wait for the lender to accept the request.
+6. Pick up the item and set the loan status to active on the Loans page.
+7. After use return the item and set the loan status to returned.
 
-#### Lending an item
+#### Lending an Item
 
-* Open the Loans page.
-* View the borrow request by selecting Manage.
-* Propose a suitable meeting point.
-* Wait for the item to be picked up.
-* Retrieve the returned item, select the item condition and confirm the return.
+1. Open the Loans page.
+2. View the borrow request by selecting Manage.
+3. Propose a suitable meeting point.
+4. Wait for the item to be picked up.
+5. Retrieve the returned item, select the item condition and confirm the return.
 
+<hr>
 
 ## Map Visualization
 
@@ -210,7 +220,7 @@ This feature allows users to see items and locations on an interactive map.
 
 ### Implementation
 
-The map is implemented using React Leaflet, which is based on the Leaflet JavaScript library.
+The map is implemented using **React Leaflet**, which is based on the **Leaflet [JavaScript] library**.
 
 The map displays items, locations and the user's current location, all of which are updated dynamically. Access to location services must be enabled to display the user's position.
 
@@ -222,31 +232,34 @@ The map can be accessed without authentication.
 
 ### Usage
 
-* Open the Map page.
-* Filter the map if needed.
-* Select an item.
+1. Open the **Map** page.
+2. Filter the map if needed.
+3. Select an item.
+
+<hr>
 
 ## Statistics Visualization
 
 ### Purpose
 
-This feature allows users to review their statistics using data visualizations. Users can view information about their items and loans using data charts.
+This feature allows users to review their statistics using data visualizations – users can view information about their items and loans using data charts.
 
 ### Implementation
 
-The Statistics page provides users with an overview of information related to their items, loans, and reputation. Data charts are used to present this information in a more intuitive manner.
+The **Statistics page** provides users with an overview of information related to their items, loans, and reputation – data charts are used to present this information in a more intuitive manner.
 
-Item condition statistics are displayed using a bar chart. Loan statistics for both lending and borrowing activities are displayed using donut charts, while the ratio of active and completed loans is presented using a pie chart.
+Item condition statistics are displayed using a bar chart; loan statistics for both lending and borrowing activities are displayed using donut charts, while the ratio of active and completed loans is presented using a pie chart.
 
-Each chart includes a legend explaining the displayed categories. If no data is available, the chart displays a "No Data" message instead.
+Each chart includes a legend explaining the displayed categories – if no data is available, the chart displays a "No Data" message instead.
 
-Data visualizations are implemented using the D3.js JavaScript library.
+Data visualizations are implemented using the **D3.js [JavaScript] library**.
 
 ### Usage
 
-* Open the Menu dropdown and select Statistics.
-* View your statistics.
+1. Open the **Profile Menu** dropdown and select **Statistics**.
+2. View your statistics.
 
+<hr>
 
 # Desktop Application
 
@@ -266,12 +279,13 @@ The database management screen is implemented using Kotlin. Access to the backen
 
 ### Usage
 
-* Open the screen labeled Podatki.
-* Select the desired tab.
-* Filter the list if needed.
-* Add a new record if needed.
-* Update a record if needed.
-* Delete records if necessary.
+1. Open the screen labeled Podatki.
+1. Select the desired tab.
+3. Perform an action of choice:
+    1. Filter the list
+    2. Add a new record
+    3. Update a record
+    4. Delete records
 
 ## Web Scraping
 
@@ -289,10 +303,12 @@ The data scraping screen is implemented using Kotlin. Internet access is require
 
 ### Usage
 
-* Open the screen labeled Spletni API.
-* Select the desired tab.
-* Begin parsing data.
-* Edit the data before adding it to the database.
+1. Open the screen labeled Spletni API.
+2. Select the desired tab.
+3. Begin parsing data.
+4. Edit the data before adding it to the database.
+
+<hr>
 
 ## Data Generator
 
@@ -310,8 +326,8 @@ The data generation screen is implemented using Kotlin. Access to the backend AP
 
 ### Usage
 
-* Open the screen labeled Generator.
-* Select the amount of data records to generate.
-* Select the types of data to generate.
-* Select the desired settings for items and loans.
-* Generate and save the data records.
+1. Open the screen labeled Generator.
+2. Select the amount of data records to generate.
+3. Select the types of data to generate.
+4. Select the desired settings for items and loans.
+5. Generate and save the data records.
