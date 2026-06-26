@@ -8,4 +8,4 @@
 
 [[Use Cases]]
 
-[[Features Documentation]]
+[[Feature Documentation]]
