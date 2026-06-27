@@ -1,57 +1,67 @@
-## Project Purpose
+# Project Purpose
 
 In modern communities, many items (such as power tools, sports equipment, or books) are used only occasionally and remain unused most of the time. At the same time, other community members may want to borrow such items temporarily but are unable to find them, do not know whom to trust, or consider purchasing a new item too expensive and environmentally unfriendly.
 
-The purpose of this project is to create a secure platform for temporary item lending, where users can add their own items to the system and make them available for borrowing by other users.
+The purpose of this project is to **create a secure platform for temporary item lending**, where users can **add their own items to the system** and **make them available for borrowing by other users**.
 
-## Solution Overview
+<hr>
 
-LendLoop is a platform that allows users to register physical items, giving each item a digital identity, and make them available for local community lending.
+# Solution Overview
 
-The web application allows users to register and log into the system, where they can add items and see them displayed on an interactive map. Users can search for items they need and reserve or borrow them for a specified period of time. The system maintains records of transactions and lending history. Blockchain technology is used to ensure transparency and traceability of transactions.
+**LendLoop** is a platform that allows users to register physical items, giving each item a **digital identity**, and make them available for **local community lending**.
 
-The solution is based on a modern multi-layer architecture that clearly separates the frontend, backend, and database layers. This approach provides high modularity, easier maintenance, and improved scalability.
+The **web application** allows users to register and log into the system, where they can add items and see them displayed on an interactive map. Users can search for items they need and reserve or borrow them for a specified period of time – the system maintains records of **lending & borrowing histories**.
 
-In addition to the web application, the solution includes a desktop application used for data management and test data generation. The desktop application is intended for administrative purposes rather than end users. Administrators can manually add new data, generate test records, or manage data obtained from external sources. Database records can be modified or deleted through the application.
+The solution is based on a modern multi-layer architecture that clearly separates the **frontend**, **backend**, and **database** layers – this approach provides **high modularity**, **seamless maintenance and scalability**.
 
-The desktop application communicates with the backend through the REST API provided by the web application.
+<br>
 
-### Technology Overview
+In addition to the **web application**, the solution includes a **desktop application** used for **data management** and **mock data generation**.
 
-Main technologies used in the project:
+The **desktop application** is intended for **exclusively administrative purposes**, with no access for end users. Administrators can manually **modify or delete pre-exhisting [database] records**, **add new records**, **generate test records**, or **manage data obtained from external sources**.
 
-* Web Frontend: React (JavaScript)
-* Web Backend: Kotlin with the Ktor framework
-* Desktop Application: Kotlin
-* Database: PostgreSQL with the extension PostGIS
-* Web Server: Nginx as a reverse proxy
-* Build and Development Tools: Vite, pnpm
-* Containerization: Docker
+The **desktop application** communicates with the **backend** through the **REST API endpoints**.
 
-## Functional Requirements
+<hr>
 
-* The system allows users to register and log in.
-* Users can create, edit, and delete items associated with their profile.
-* The system displays items on an interactive map.
-* Users can search and filter available items.
-* Users can borrow items from other users.
-* The system allows users to select a lending location.
-* The system maintains a history of loans and transactions.
-* Users can manage their profiles.
-* The backend provides communication through a REST API.
+# Tech Stack Overview
 
-## System Requirements
+**Tech stack** of the project:
+* **Database:** PostgreSQL extended with PostGIS
+* **Backend:** Ktor (Kotlin Framework)
+* **Web Frontend:** React (JavaScript Framework)
+* **Desktop Application:** Kotlin
+* **Build and Development Tools:** Vite, pnpm
+* **Web Server + Reverse Proxy:** Nginx
+* **Containerization:** Docker
 
-### Web Application Requirements
+<hr>
 
-* Supported browsers: Google Chrome, Mozilla Firefox, and Microsoft Edge.
-* Access to location services must be enabled to display the user's location on the map.
-* JavaScript must be enabled in the browser.
-* Docker and Docker Compose must be installed to deploy and run the application.
+# Major Features
 
-### Desktop Application Requirements
+* **Users** can register and log in.
+* **Users** can manage their profiles.
+* **Users** can create, edit, and delete items associated with their profile.
+* **Web app** displays items on an interactive map.
+* **Users** can search and filter available items.
+* **Borrowers** can request an item for borrowing, pickup and return it.
+* **Lenders** can select a lending location and rate the condition of an item post-borrowing.
+* **Web app** maintains a history of loans and transactions.
 
-* The application supports Windows, Linux, and macOS operating systems.
-* Java Development Kit (JDK) 21 or newer is required.
-* Internet access is required for web scraping functionality.
-* Access to the backend API is required for database management operations.
+<hr>
+
+# Requirements
+
+## Web Application
+
+* **Supported Browsers:** Google Chrome, Mozilla Firefox, and Microsoft Edge.
+* Access to **location services** must be enabled to display the user's location on the map.
+* **JavaScript** must be enabled in the browser.
+* **Docker** and **Docker Compose** must be installed to deploy and run the application.
+
+## Desktop Application
+
+* **Supported Operating Systems:** Windows, Linux, and macOS
+* **Java Development Kit** (**JDK**) **21** or newer is required.
+* **Internet access** is required for web scraping functionality.
+* Access to the **backend API** is required for database management operations.
