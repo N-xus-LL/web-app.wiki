@@ -13,7 +13,7 @@
 ## Desktop Application
 - [Database Management](#database-management)
 - [Web Scraping](#web-scraping)
-- [Data Generator](#data-generator)
+- [Mock Data Generation](#mock-data-generation)
 
 <hr>
 
@@ -279,7 +279,7 @@ The database management screen is implemented using Kotlin. Access to the backen
 
 ### Usage
 
-1. Open the screen labeled Podatki.
+1. Open the screen labeled **Podatki** (Data).
 1. Select the desired tab.
 3. Perform an action of choice:
     1. Filter the list
@@ -287,46 +287,48 @@ The database management screen is implemented using Kotlin. Access to the backen
     3. Update a record
     4. Delete records
 
+<hr>
+
 ## Web Scraping
 
 ### Purpose
 
-This feature allows administrators to parse data from external sources and edit it before adding it to the database. It is used to collect realistic data that can be used as test data within the system.
+This feature allows administrators to **parse data from external sources** and **edit it before adding it to the database** – this feature is used for **collection of realistic data** that can be used as **test data** within the system.
 
 ### Implementation
 
 Administrators can scrape data from the internet, view the results, edit them and add them to the database.
 
-The application retrieves item information through the Bolha API and location information through the Overpass API. Parsing is done using the jsoup Java library.
+The application retrieves **item information** through the **Bolha API**, and **location information** through the **Overpass API** – parsing of scraped data is done using the **jsoup library**.
 
-The data scraping screen is implemented using Kotlin. Internet access is required for web scraping functionality. Access to the backend API is required to save the data to the database.
+**Internet access** is required for **web scraping** functionality, access to the **backend API** is required to **save the data to the database**.
 
 ### Usage
 
-1. Open the screen labeled Spletni API.
+1. Open the screen labeled **Spletni API** (Web API).
 2. Select the desired tab.
 3. Begin parsing data.
 4. Edit the data before adding it to the database.
 
 <hr>
 
-## Data Generator
+## Mock Data Generation
 
 ### Purpose
 
-This feature allows administrators to easily generate large quantities of realistic test data and add it to the database.
+This feature allows administrators to **<u>easily</u> generate realistic mock data** and **add it to the database**.
 
 ### Implementation
 
-Administrators can generate test data for users, items, loans and locations. For generated records that require relationships with existing data, appropriate references are selected automatically.
+Administrators can generate mock data for users, items, loans and locations – for generated records that require relationships with existing data, appropriate generation order is taken into account.
 
-Items and loans have their own settings for selecting which conditions, damage policies or statuses are to be used in the generating process. Administrators select which data types and the amount of records to be generated.
+Items and loans have their own settings for selecting specific **conditions**, **damage policies** or **statuses** that are up for consideration during the mock data generation process – administrators select the amount of records to be generated.
 
-The data generation screen is implemented using Kotlin. Access to the backend API is required to save the data to the database. Kotlin-faker is used for generating realistic data.
+Access to the **backend API** is required to save the **mock data** to the **database** – majority of mock data is generated with **pseudo-number generation**; wherever viable (and sensical), **kotlin-faker** was additionally used.
 
 ### Usage
 
-1. Open the screen labeled Generator.
+1. Open the screen labeled **Generator**.
 2. Select the amount of data records to generate.
 3. Select the types of data to generate.
 4. Select the desired settings for items and loans.
