@@ -1,3 +1,13 @@
+# Table of Contents
+
+* [Project Purpose](#project-purpose)
+* [Solution Overview](#solution-overview)
+* [Tech Stack Overview](#tech-stack-overview)
+* [Major Features](#major-features)
+* [Requirements](#requirements)
+
+<hr>
+
 # Project Purpose
 
 In modern communities, many items (such as power tools, sports equipment, or books) are used only occasionally and remain unused most of the time. At the same time, other community members may want to borrow such items temporarily but are unable to find them, do not know whom to trust, or consider purchasing a new item too expensive and environmentally unfriendly.
