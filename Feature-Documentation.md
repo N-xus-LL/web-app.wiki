@@ -21,9 +21,9 @@ The **backend** provides a **REST API** that serves as the **central communicati
 
 ## Implementation
 
-**REST API** is implemented in **Kotlin** using the **Ktor framework** – **backend** communicates with a **PostgreSQL** database, and exchanges data with **frontends** in **JSON** format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
+**REST API** is implemented in **Kotlin** using the **Ktor framework** – the **backend** communicates with a **PostgreSQL** database, and exchanges data with the **frontends** in **JSON** format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
 
-The **API** provides functionality for user management, item management, and the lending system; as aforementioned, **authentication** is handled using **JWT tokens**.
+The **API** provides functionality for user management, item management, and the lending system. **Authentication** is handled using **JWT tokens**.
 
 The **API** also supports location-based queries using **PostGIS**, allowing retrieval of items based on proximity. It supports finding the nearest item or items within a defined radius.
 
@@ -54,7 +54,7 @@ This feature provides **<u>secure</u> user registration**, **login**, and **logo
 
 Registration is performed through a registration form; submitted data is validated by the **backend**, which then creates a **new user account**.
 
-As a common security practice, **password hashes** are stored inside database, and **hash verification** is done upon **logging in procedure**.
+As a common security practice, **password hashes** are stored inside the database, and **hash verification** is done during the **logging in procedure**.
 
 Users can log in using their own **identifier** (username or email address) and **password**; credentials are validated by the **backend**. After a successful login, the system issues a **JWT token** that is used to authenticate subsequent requests, due to certain pages and functionalities being accessible only to **authenticated users**.
 
