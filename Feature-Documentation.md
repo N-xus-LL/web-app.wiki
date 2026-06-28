@@ -9,7 +9,7 @@
   - [Item Management](#item-management)
   - [Item Search and Filtering](#item-search-and-filtering)
   - [Map Visualization](#map-visualization)
-- [Lending/Borrowing System](#lending-borrowing-system)
+- [Lending/Borrowing System](#lendingborrowing-system)
 
 <hr>
 
