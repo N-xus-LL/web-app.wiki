@@ -24,26 +24,17 @@ The **web application** allows users to register and log into the system, where 
 
 The solution is based on a modern multi-layer architecture that clearly separates the **frontend**, **backend**, and **database** layers – this approach provides **high modularity**, **seamless maintenance and scalability**.
 
-<br>
-
-In addition to the **web application**, the solution includes a **desktop application** used for **data management** and **mock data generation**.
-
-The **desktop application** is intended for **exclusively administrative purposes**, with no access for end users. Administrators can manually **modify or delete pre-exhisting [database] records**, **add new records**, **generate test records**, or **manage data obtained from external sources**.
-
-The **desktop application** communicates with the **backend** through the **REST API endpoints**.
-
 <hr>
 
 # Tech Stack Overview
 
 **Tech stack** of the project:
-* **Database:** PostgreSQL extended with PostGIS
-* **Backend:** Ktor (Kotlin Framework)
-* **Web Frontend:** React (JavaScript Framework)
-* **Desktop Application:** Kotlin
-* **Build and Development Tools:** Vite, pnpm
-* **Web Server + Reverse Proxy:** Nginx
-* **Containerization:** Docker
+* **Database:** [PostgreSQL](https://www.postgresql.org/) + [PostGIS](https://postgis.net/)
+* **Backend:** [Ktor](https://ktor.io/)
+* **Web Frontend:** [React](https://react.dev/)
+* **Build and Development Tools:** [pnpm](https://pnpm.io/) + [Vite](https://vite.dev/)
+* **Web Server + Reverse Proxy:** [Nginx](https://nginx.org/en/)
+* **Containerization:** [Docker](https://www.docker.com/)
 
 <hr>
 
@@ -62,16 +53,7 @@ The **desktop application** communicates with the **backend** through the **REST
 
 # Requirements
 
-## Web Application
-
 * **Supported Browsers:** Google Chrome, Mozilla Firefox, and Microsoft Edge.
 * Access to **location services** must be enabled to display the user's location on the map.
 * **JavaScript** must be enabled in the browser.
 * **Docker** and **Docker Compose** must be installed to deploy and run the application.
-
-## Desktop Application
-
-* **Supported Operating Systems:** Windows, Linux, and macOS
-* **Java Development Kit** (**JDK**) **21** or newer is required.
-* **Internet access** is required for web scraping functionality.
-* Access to the **backend API** is required for database management operations.
