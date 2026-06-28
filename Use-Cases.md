@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [Prerequisites](#prerequisites)
-* Web App
+* [Use Cases](#use-cases)
   * [Creating a New Item](#creating-a-new-item)
   * [Lending an Item](#lending-an-item)
   * [Borrowing an Item](#borrowing-an-item)
@@ -12,14 +12,11 @@
 
 # Prerequisites
 
-## Web App:
 * User **must** be logged in.
 
 <hr>
 
-# Web App
-
-<hr>
+# Use Cases
 
 ## Creating a New Item
 
