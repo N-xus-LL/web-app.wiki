@@ -1,13 +1,176 @@
 # Table of Contents
 
+- [REST API](#rest-api)
+- [Item Management](#item-management)
+- [Item Search and Filtering](#item-search-and-filtering)
+- [Map Visualization](#map-visualization)
+- [Lending System](#lending-system)
 - [User Authentication](#user-authentication)
 - [User Profile Management](#user-profile-management)
-- [REST API](#rest-api)
-- [Item Search and Filtering](#item-search-and-filtering)
-- [Item Management](#item-management)
-- [Lending System](#lending-system)
-- [Map Visualization](#map-visualization)
 - [Statistics Visualization](#statistics-visualization)
+
+<hr>
+
+# REST API
+
+## Purpose
+
+The **backend** provides a **REST API** that serves as the **central communication layer** between the **frontends** (web & desktop applications) and the **database**; it bears responsibility of handling business logic and ensuring secure and structured access to system data.
+
+## Implementation
+
+**REST API** is implemented in **Kotlin** using the **Ktor framework** – **backend** communicates with a **PostgreSQL** database, and exchanges data with **frontends** in **JSON** format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
+
+The **API** provides functionality for user management, item management, and the lending system; as aforementioned, **authentication** is handled using **JWT tokens**.
+
+The **API** also supports location-based queries using **PostGIS**, allowing retrieval of items based on proximity. It supports finding the nearest item or items within a defined radius.
+
+The **web frontend** uses the **API** to display and manage user-facing data and functionality.
+The **desktop application** uses the **API** for administrative operations such as creating, updating, and removing records. 
+
+## Usage
+
+The following examples illustrate common **API** endpoints:
+
+* `POST /users/login` - Used for logging in users; provides **user authentication** and **JWT token** generation.
+* `GET /items` - Retrieves all items.
+* `POST /items` - Creates a new item.
+* `GET /items/nearby` - Retrieves all items within a certain geographical location.
+* `POST /api/loans/{loanId}/cancel` - Cancels a loan.
+
+<hr>
+
+# Item Management
+
+## Purpose
+
+This feature allows users to create, view, edit and delete items.
+
+## Implementation
+
+Users can create a new item through a dedicated item creation form – submitted data is validated and sent to the backend through the **REST API**. Only logged in users can create items.
+
+An item can be edited by viewing it and selecting **Edit Item**; items can also be deleted – when a user attempts to delete an item, a confirmation dialog is displayed.
+Only the owner of the item can edit and delete it.
+
+Users can see their listed items on the **My Items** page. The items of other users can be seen on their user page.
+
+The item management interface is implemented using **React** and communicates with the **backend** through **REST API** requests.
+
+## Usage
+
+### Creating an item
+
+1. Open the **Items** page or **My Items** page.
+2. Select **Create Item**.
+3. Fill the required fields.
+4. Confirm.
+
+### Editing an Item
+
+1. Open the **Items** page or **My Items** page.
+2. View one of your items.
+3. Select **Edit**.
+4. Modify the fields as needed.
+5. Save the changes.
+
+### Deleting an Item
+
+1. Open the **Items** page or **My Items** page.
+2. Select **Delete**.
+3. Confirm.
+
+<hr>
+
+# Item Search and Filtering
+
+## Purpose
+
+This feature allows users to search for items based on name and location. Users can search for the nearest available item or all items within a specified distance from a selected location. Search results can also be displayed on the map.
+
+## Implementation
+
+The item search page is implemented using React. The item list updates dynamically according to the selected filters.
+
+Filtering by name is performed on the client side, while location-based searches are performed through **REST API** requests to the backend. The system supports finding the nearest item to a selected location as well as finding all items within a specified radius.
+
+Search results can be transferred to the map page, where only items matching the current search criteria are displayed.
+
+## Usage
+
+1. Open the **Items** page.
+2. Optionally filter items by name.
+3. Select a location by entering an address or using your current location.
+4. Specify a search radius.
+5. Search for the nearest item or all items within the selected area.
+6. Optionally display the results on the map.
+
+<hr>
+
+# Map Visualization
+
+## Purpose
+
+This feature allows users to see items and locations on an interactive map.
+
+## Implementation
+
+The map is implemented using **React Leaflet**, which is based on the **Leaflet [JavaScript] library**.
+
+The map displays items, locations and the user's current location, all of which are updated dynamically. Access to location services must be enabled to display the user's position.
+
+Different marker types are represented using distinct colors. Users can view additional information about items and locations directly on the map, including names and descriptions. Selecting an item provides a link to its detailed information page.
+
+The map supports filtering by item name and allows users to enable or disable different map layers.
+
+The map can be accessed without authentication.
+
+## Usage
+
+1. Open the **Map** page.
+2. Filter the map if needed.
+3. Select an item.
+
+<hr>
+
+# Lending System
+
+## Purpose
+
+This feature allows users to borrow available items from other users.
+Borrowing an item creates a new loan transaction within the system – the item is stored in a locker at an agreed-upon location. After it is used, the item is then returned by the borrower, then the condition of an item is rated by the lender, and thereafter the loan is completed.
+
+## Implementation
+
+Listed items can be borrowed. This creates a new loan record stored in the database.
+
+The borrower can send a borrow request to the item owner, optionally including a message. After the lender accepts the request, the system recommends suitable lockers using several criteria, such as proximity to the lender and borrower and the dimensions of the selected item. After deciding on a locker the item is then stored.
+
+The borrower retrieves the item from the selected locker and returns it to the same location after use. The lender confirms the return and records the condition of the item, completing the loan. Loans may also be cancelled before completion.
+
+Locker recommendations are implemented using a **domain specific language** (DSL) used by the **backend**. Available locker locations are displayed on a map during the selection process.
+
+The current loan status can be seen on the **Loans** page. It also shows all past loans. The **Loans** page is implemented using **React**.
+
+## Usage
+
+### Borrowing an Item
+
+1. Open the Items page.
+2. View the desired item.
+3. Optionally add a message.
+4. Send a borrow request.
+5. Wait for the lender to accept the request.
+6. Pick up the item and set the loan status to active on the Loans page.
+7. After use return the item and set the loan status to returned.
+
+### Lending an Item
+
+1. Open the Loans page.
+2. View the borrow request by selecting Manage.
+3. Propose a suitable meeting point.
+4. Wait for the item to be picked up.
+5. Retrieve the returned item, select the item condition and confirm the return.
 
 <hr>
 
@@ -66,169 +229,6 @@ Profile & identity updates and account deletion are performed through **REST API
 2. Modify any profile fields as needed.
 3. Save the changes.
 * The user can delete the account at any time through the **Profile Menu**.
-
-<hr>
-
-# REST API
-
-## Purpose
-
-The **backend** provides a **REST API** that serves as the **central communication layer** between the **frontends** (web & desktop applications) and the **database**; it bears responsibility of handling business logic and ensuring secure and structured access to system data.
-
-## Implementation
-
-**REST API** is implemented in **Kotlin** using the **Ktor framework** – **backend** communicates with a **PostgreSQL** database, and exchanges data with **frontends** in **JSON** format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
-
-The **API** provides functionality for user management, item management, and the lending system; as aforementioned, **authentication** is handled using **JWT tokens**.
-
-The **API** also supports location-based queries using **PostGIS**, allowing retrieval of items based on proximity. It supports finding the nearest item or items within a defined radius.
-
-The **web frontend** uses the **API** to display and manage user-facing data and functionality.
-The **desktop application** uses the **API** for administrative operations such as creating, updating, and removing records. 
-
-## Usage
-
-The following examples illustrate common **API** endpoints:
-
-* `POST /users/login` - Used for logging in users; provides **user authentication** and **JWT token** generation.
-* `GET /items` - Retrieves all items.
-* `POST /items` - Creates a new item.
-* `GET /items/nearby` - Retrieves all items within a certain geographical location.
-* `POST /api/loans/{loanId}/cancel` - Cancels a loan.
-
-<hr>
-
-# Item Search and Filtering
-
-## Purpose
-
-This feature allows users to search for items based on name and location. Users can search for the nearest available item or all items within a specified distance from a selected location. Search results can also be displayed on the map.
-
-## Implementation
-
-The item search page is implemented using React. The item list updates dynamically according to the selected filters.
-
-Filtering by name is performed on the client side, while location-based searches are performed through **REST API** requests to the backend. The system supports finding the nearest item to a selected location as well as finding all items within a specified radius.
-
-Search results can be transferred to the map page, where only items matching the current search criteria are displayed.
-
-## Usage
-
-1. Open the **Items** page.
-2. Optionally filter items by name.
-3. Select a location by entering an address or using your current location.
-4. Specify a search radius.
-5. Search for the nearest item or all items within the selected area.
-6. Optionally display the results on the map.
-
-<hr>
-
-# Item Management
-
-## Purpose
-
-This feature allows users to create, view, edit and delete items.
-
-## Implementation
-
-Users can create a new item through a dedicated item creation form – submitted data is validated and sent to the backend through the **REST API**. Only logged in users can create items.
-
-An item can be edited by viewing it and selecting **Edit Item**; items can also be deleted – when a user attempts to delete an item, a confirmation dialog is displayed.
-Only the owner of the item can edit and delete it.
-
-Users can see their listed items on the **My Items** page. The items of other users can be seen on their user page.
-
-The item management interface is implemented using **React** and communicates with the **backend** through **REST API** requests.
-
-## Usage
-
-### Creating an item
-
-1. Open the **Items** page or **My Items** page.
-2. Select **Create Item**.
-3. Fill the required fields.
-4. Confirm.
-
-### Editing an Item
-
-1. Open the **Items** page or **My Items** page.
-2. View one of your items.
-3. Select **Edit**.
-4. Modify the fields as needed.
-5. Save the changes.
-
-### Deleting an Item
-
-1. Open the **Items** page or **My Items** page.
-2. Select **Delete**.
-3. Confirm.
-
-<hr>
-
-# Lending System
-
-## Purpose
-
-This feature allows users to borrow available items from other users.
-Borrowing an item creates a new loan transaction within the system – the item is stored in a locker at an agreed-upon location. After it is used, the item is then returned by the borrower, then the condition of an item is rated by the lender, and thereafter the loan is completed.
-
-## Implementation
-
-Listed items can be borrowed. This creates a new loan record stored in the database.
-
-The borrower can send a borrow request to the item owner, optionally including a message. After the lender accepts the request, the system recommends suitable lockers using several criteria, such as proximity to the lender and borrower and the dimensions of the selected item. After deciding on a locker the item is then stored.
-
-The borrower retrieves the item from the selected locker and returns it to the same location after use. The lender confirms the return and records the condition of the item, completing the loan. Loans may also be cancelled before completion.
-
-Locker recommendations are implemented using a **domain specific language** (DSL) used by the **backend**. Available locker locations are displayed on a map during the selection process.
-
-The current loan status can be seen on the **Loans** page. It also shows all past loans. The **Loans** page is implemented using **React**.
-
-## Usage
-
-### Borrowing an Item
-
-1. Open the Items page.
-2. View the desired item.
-3. Optionally add a message.
-4. Send a borrow request.
-5. Wait for the lender to accept the request.
-6. Pick up the item and set the loan status to active on the Loans page.
-7. After use return the item and set the loan status to returned.
-
-### Lending an Item
-
-1. Open the Loans page.
-2. View the borrow request by selecting Manage.
-3. Propose a suitable meeting point.
-4. Wait for the item to be picked up.
-5. Retrieve the returned item, select the item condition and confirm the return.
-
-<hr>
-
-# Map Visualization
-
-## Purpose
-
-This feature allows users to see items and locations on an interactive map.
-
-## Implementation
-
-The map is implemented using **React Leaflet**, which is based on the **Leaflet [JavaScript] library**.
-
-The map displays items, locations and the user's current location, all of which are updated dynamically. Access to location services must be enabled to display the user's position.
-
-Different marker types are represented using distinct colors. Users can view additional information about items and locations directly on the map, including names and descriptions. Selecting an item provides a link to its detailed information page.
-
-The map supports filtering by item name and allows users to enable or disable different map layers.
-
-The map can be accessed without authentication.
-
-## Usage
-
-1. Open the **Map** page.
-2. Filter the map if needed.
-3. Select an item.
 
 <hr>
 
