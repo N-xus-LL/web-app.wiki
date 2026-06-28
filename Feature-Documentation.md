@@ -1,6 +1,5 @@
 # Table of Contents
 
-## Web Application
 - [User Authentication](#user-authentication)
 - [User Profile Management](#user-profile-management)
 - [REST API](#rest-api)
@@ -10,22 +9,15 @@
 - [Map Visualization](#map-visualization)
 - [Statistics Visualization](#statistics-visualization)
 
-## Desktop Application
-- [Database Management](#database-management)
-- [Web Scraping](#web-scraping)
-- [Mock Data Generation](#mock-data-generation)
-
 <hr>
 
-# Web Application
+# User Authentication
 
-## User Authentication
-
-### Purpose
+## Purpose
 
 This feature provides **<u>secure</u> user registration**, **login**, and **logout** functionality.
 
-### Implementation
+## Implementation
 
 Registration is performed through a registration form; submitted data is validated by the **backend**, which then creates a **new user account**.
 
@@ -35,16 +27,18 @@ Users can log in using their own **identifier** (username or email address) and 
 
 When a user logs out, the **JWT token** is removed and access to protected resources is revoked.
 
-### Usage
+<hr>
 
-#### Registration
+## Usage
+
+### Registration
 
 1. Open the Menu dropdown and select **Register**.
 2. Enter a username, email address, password, first name, and last name.
 3. The system validates the submitted information.
 4. After successful registration, the user is redirected to the **Login** page.
 
-#### Login
+### Login
 
 1. Open the Menu dropdown and select **Login**.
 2. Enter a username/email address and password.
@@ -54,19 +48,19 @@ When a user logs out, the **JWT token** is removed and access to protected resou
 
 <hr>
 
-## User Profile & Identity Management
+# User Profile & Identity Management
 
-### Purpose
+## Purpose
 
 This feature allows users to view and modify their profile information; users can update their **profile information** (first and last name) as well as **identity information** (username, email address, and password) – users can also permanently delete their account.
 
-### Implementation
+## Implementation
 
 The profile management page is implemented using **React**; profile & identity information can be modified through a set of forms – when a user attempts to delete their account, a confirmation dialog is displayed.
 
 Profile & identity updates and account deletion are performed through **REST API** requests to the backend; before changes are saved, the system validates the submitted information. User data is updated dynamically after successful changes.
 
-### Usage
+## Usage
 
 1. Open the Menu dropdown and select **Profile**.
 2. Modify any profile fields as needed.
@@ -75,13 +69,13 @@ Profile & identity updates and account deletion are performed through **REST API
 
 <hr>
 
-## REST API
+# REST API
 
-### Purpose
+## Purpose
 
 The **backend** provides a **REST API** that serves as the **central communication layer** between the **frontends** (web & desktop applications) and the **database**; it bears responsibility of handling business logic and ensuring secure and structured access to system data.
 
-### Implementation
+## Implementation
 
 **REST API** is implemented in **Kotlin** using the **Ktor framework** – **backend** communicates with a **PostgreSQL** database, and exchanges data with **frontends** in **JSON** format. The backend provides several endpoints for editing users, items, loans and locations, and handles all of the business logic.
 
@@ -92,7 +86,7 @@ The **API** also supports location-based queries using **PostGIS**, allowing ret
 The **web frontend** uses the **API** to display and manage user-facing data and functionality.
 The **desktop application** uses the **API** for administrative operations such as creating, updating, and removing records. 
 
-### Usage
+## Usage
 
 The following examples illustrate common **API** endpoints:
 
@@ -104,13 +98,13 @@ The following examples illustrate common **API** endpoints:
 
 <hr>
 
-## Item Search and Filtering
+# Item Search and Filtering
 
-### Purpose
+## Purpose
 
 This feature allows users to search for items based on name and location. Users can search for the nearest available item or all items within a specified distance from a selected location. Search results can also be displayed on the map.
 
-### Implementation
+## Implementation
 
 The item search page is implemented using React. The item list updates dynamically according to the selected filters.
 
@@ -118,7 +112,7 @@ Filtering by name is performed on the client side, while location-based searches
 
 Search results can be transferred to the map page, where only items matching the current search criteria are displayed.
 
-### Usage
+## Usage
 
 1. Open the **Items** page.
 2. Optionally filter items by name.
@@ -129,13 +123,13 @@ Search results can be transferred to the map page, where only items matching the
 
 <hr>
 
-## Item Management
+# Item Management
 
-### Purpose
+## Purpose
 
 This feature allows users to create, view, edit and delete items.
 
-### Implementation
+## Implementation
 
 Users can create a new item through a dedicated item creation form – submitted data is validated and sent to the backend through the **REST API**. Only logged in users can create items.
 
@@ -146,16 +140,16 @@ Users can see their listed items on the **My Items** page. The items of other us
 
 The item management interface is implemented using **React** and communicates with the **backend** through **REST API** requests.
 
-### Usage
+## Usage
 
-#### Creating an item
+### Creating an item
 
 1. Open the **Items** page or **My Items** page.
 2. Select **Create Item**.
 3. Fill the required fields.
 4. Confirm.
 
-#### Editing an Item
+### Editing an Item
 
 1. Open the **Items** page or **My Items** page.
 2. View one of your items.
@@ -163,7 +157,7 @@ The item management interface is implemented using **React** and communicates wi
 4. Modify the fields as needed.
 5. Save the changes.
 
-#### Deleting an Item
+### Deleting an Item
 
 1. Open the **Items** page or **My Items** page.
 2. Select **Delete**.
@@ -171,14 +165,14 @@ The item management interface is implemented using **React** and communicates wi
 
 <hr>
 
-## Lending System
+# Lending System
 
-### Purpose
+## Purpose
 
 This feature allows users to borrow available items from other users.
 Borrowing an item creates a new loan transaction within the system – the item is stored in a locker at an agreed-upon location. After it is used, the item is then returned by the borrower, then the condition of an item is rated by the lender, and thereafter the loan is completed.
 
-### Implementation
+## Implementation
 
 Listed items can be borrowed. This creates a new loan record stored in the database.
 
@@ -190,9 +184,9 @@ Locker recommendations are implemented using a **domain specific language** (DSL
 
 The current loan status can be seen on the **Loans** page. It also shows all past loans. The **Loans** page is implemented using **React**.
 
-### Usage
+## Usage
 
-#### Borrowing an Item
+### Borrowing an Item
 
 1. Open the Items page.
 2. View the desired item.
@@ -202,7 +196,7 @@ The current loan status can be seen on the **Loans** page. It also shows all pas
 6. Pick up the item and set the loan status to active on the Loans page.
 7. After use return the item and set the loan status to returned.
 
-#### Lending an Item
+### Lending an Item
 
 1. Open the Loans page.
 2. View the borrow request by selecting Manage.
@@ -212,13 +206,13 @@ The current loan status can be seen on the **Loans** page. It also shows all pas
 
 <hr>
 
-## Map Visualization
+# Map Visualization
 
-### Purpose
+## Purpose
 
 This feature allows users to see items and locations on an interactive map.
 
-### Implementation
+## Implementation
 
 The map is implemented using **React Leaflet**, which is based on the **Leaflet [JavaScript] library**.
 
@@ -230,7 +224,7 @@ The map supports filtering by item name and allows users to enable or disable di
 
 The map can be accessed without authentication.
 
-### Usage
+## Usage
 
 1. Open the **Map** page.
 2. Filter the map if needed.
@@ -238,13 +232,13 @@ The map can be accessed without authentication.
 
 <hr>
 
-## Statistics Visualization
+# Statistics Visualization
 
-### Purpose
+## Purpose
 
 This feature allows users to review their statistics using data visualizations – users can view information about their items and loans using data charts.
 
-### Implementation
+## Implementation
 
 The **Statistics page** provides users with an overview of information related to their items, loans, and reputation – data charts are used to present this information in a more intuitive manner.
 
@@ -254,82 +248,7 @@ Each chart includes a legend explaining the displayed categories – if no data
 
 Data visualizations are implemented using the **D3.js [JavaScript] library**.
 
-### Usage
+## Usage
 
 1. Open the **Profile Menu** dropdown and select **Statistics**.
 2. View your statistics.
-
-<hr>
-
-# Desktop Application
-
-## Database Management
-
-### Purpose
-
-This feature allows administrators to view, create, edit and delete data stored in the database.
-
-### Implementation
-
-Administrators can view and manage records related to users, items, loans and locations stored in the database. New records can be created through dedicated forms that collect the required information. All editable fields of a record can be edited. Data records can be deleted.
-
-The desktop application supports searching by name for users, items and locations. Loans can be searched for by their UUID and filtered by status. Users, items and loans can be organized by newest or oldest.
-
-The database management screen is implemented using Kotlin. Access to the backend API is required for database management operations.
-
-### Usage
-
-1. Open the screen labeled **Podatki** (Data).
-1. Select the desired tab.
-3. Perform an action of choice:
-    1. Filter the list
-    2. Add a new record
-    3. Update a record
-    4. Delete records
-
-<hr>
-
-## Web Scraping
-
-### Purpose
-
-This feature allows administrators to **parse data from external sources** and **edit it before adding it to the database** – this feature is used for **collection of realistic data** that can be used as **test data** within the system.
-
-### Implementation
-
-Administrators can scrape data from the internet, view the results, edit them and add them to the database.
-
-The application retrieves **item information** through the **Bolha API**, and **location information** through the **Overpass API** – parsing of scraped data is done using the **jsoup library**.
-
-**Internet access** is required for **web scraping** functionality, access to the **backend API** is required to **save the data to the database**.
-
-### Usage
-
-1. Open the screen labeled **Spletni API** (Web API).
-2. Select the desired tab.
-3. Begin parsing data.
-4. Edit the data before adding it to the database.
-
-<hr>
-
-## Mock Data Generation
-
-### Purpose
-
-This feature allows administrators to **<u>easily</u> generate realistic mock data** and **add it to the database**.
-
-### Implementation
-
-Administrators can generate mock data for users, items, loans and locations – for generated records that require relationships with existing data, appropriate generation order is taken into account.
-
-Items and loans have their own settings for selecting specific **conditions**, **damage policies** or **statuses** that are up for consideration during the mock data generation process – administrators select the amount of records to be generated.
-
-Access to the **backend API** is required to save the **mock data** to the **database** – majority of mock data is generated with **pseudo-number generation**; wherever viable (and sensical), **kotlin-faker** was additionally used.
-
-### Usage
-
-1. Open the screen labeled **Generator**.
-2. Select the amount of data records to generate.
-3. Select the types of data to generate.
-4. Select the desired settings for items and loans.
-5. Generate and save the data records.
