@@ -61,7 +61,7 @@ The user wants to lend one of their items to another user.
 <img width="800" alt="meetingpoint" src="https://github.com/user-attachments/assets/353bb335-40e6-4e33-8e6e-b538de955753" />
 
 4. Wait for the item to be picked up, then used, and finally returned.
-5. Retrieve the returned item, fill in post-lending form (essentially selecting the state post-loaning) and send it.
+5. Retrieve the returned item, fill in the post-lending form (essentially selecting the state post-loaning) and send it.
 
 <img width="800" alt="confirmreturn" src="https://github.com/user-attachments/assets/f743d2a4-93a7-48b9-870d-f2a62094d349" />
 
@@ -71,7 +71,7 @@ The user lends an item to another user – the system records and tracks the co
 
 ### Notes
 
-* Status of lended item can be checked on the **Loans** page.
+* The status of the loaned item can be checked on the **Loans** page.
 
 <hr>
 
@@ -106,7 +106,7 @@ The user borrows an item from another user – the system records and tracks th
 
 ### Notes
 
-* Status of borrowed item can be checked on the **Loans** page.
+* The status of the borrowed item can be checked on the **Loans** page.
 
 <hr>
 
@@ -134,7 +134,7 @@ The user can use the interactive map to find items and view locations.
 ### Notes
 
 * Selecting a location shows it's name and address.
-* If access to **location services** is enabled, the map displays user's current location.
+* If access to **location services** is enabled, the map displays the user's current location.
 
 <hr>
 
