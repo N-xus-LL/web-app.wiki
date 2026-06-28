@@ -1,13 +1,15 @@
 # Table of Contents
 
 - [REST API](#rest-api)
-- [Item Management](#item-management)
-- [Item Search and Filtering](#item-search-and-filtering)
-- [Map Visualization](#map-visualization)
-- [Lending System](#lending-system)
-- [User Authentication](#user-authentication)
-- [User Profile Management](#user-profile-management)
-- [Statistics Visualization](#statistics-visualization)
+- [User System](#user-system)
+  - [User Authentication](#user-authentication)
+  - [User Profile Management](#user-profile-management)
+  - [Statistics Visualization](#statistics-visualization)
+- [Item & Map System](#item--map-system)
+  - [Item Management](#item-management)
+  - [Item Search and Filtering](#item-search-and-filtering)
+  - [Map Visualization](#map-visualization)
+- [Lending/Borrowing System](#lending-borrowing-system)
 
 <hr>
 
@@ -40,13 +42,98 @@ The following examples illustrate common **API** endpoints:
 
 <hr>
 
-# Item Management
+# User System
 
-## Purpose
+## User Authentication
+
+### Purpose
+
+This feature provides **<u>secure</u> user registration**, **login**, and **logout** functionality.
+
+### Implementation
+
+Registration is performed through a registration form; submitted data is validated by the **backend**, which then creates a **new user account**.
+
+As a common security practice, **password hashes** are stored inside database, and **hash verification** is done upon **logging in procedure**.
+
+Users can log in using their own **identifier** (username or email address) and **password**; credentials are validated by the **backend**. After a successful login, the system issues a **JWT token** that is used to authenticate subsequent requests, due to certain pages and functionalities being accessible only to **authenticated users**.
+
+When a user logs out, the **JWT token** is removed and access to protected resources is revoked.
+
+<hr>
+
+### Usage
+
+#### Registration
+
+1. Open the Menu dropdown and select **Register**.
+2. Enter a username, email address, password, first name, and last name.
+3. The system validates the submitted information.
+4. After successful registration, the user is redirected to the **Login** page.
+
+#### Login
+
+1. Open the Menu dropdown and select **Login**.
+2. Enter a username/email address and password.
+3. The system validates the submitted credentials.
+4. After a successful login, the user is redirected to the **Home** page.
+* The user can log out at any time through the **Profile Menu**.
+
+<hr>
+
+## User Profile & Identity Management
+
+### Purpose
+
+This feature allows users to view and modify their profile information; users can update their **profile information** (first and last name) as well as **identity information** (username, email address, and password) – users can also permanently delete their account.
+
+### Implementation
+
+The profile management page is implemented using **React**; profile & identity information can be modified through a set of forms – when a user attempts to delete their account, a confirmation dialog is displayed.
+
+Profile & identity updates and account deletion are performed through **REST API** requests to the backend; before changes are saved, the system validates the submitted information. User data is updated dynamically after successful changes.
+
+### Usage
+
+1. Open the Menu dropdown and select **Profile**.
+2. Modify any profile fields as needed.
+3. Save the changes.
+* The user can delete the account at any time through the **Profile Menu**.
+
+<hr>
+
+## Statistics Visualization
+
+### Purpose
+
+This feature allows users to review their statistics using data visualizations – users can view information about their items and loans using data charts.
+
+### Implementation
+
+The **Statistics page** provides users with an overview of information related to their items, loans, and reputation – data charts are used to present this information in a more intuitive manner.
+
+Item condition statistics are displayed using a bar chart; loan statistics for both lending and borrowing activities are displayed using donut charts, while the ratio of active and completed loans is presented using a pie chart.
+
+Each chart includes a legend explaining the displayed categories – if no data is available, the chart displays a "No Data" message instead.
+
+Data visualizations are implemented using the **D3.js [JavaScript] library**.
+
+### Usage
+
+1. Open the **Profile Menu** dropdown and select **Statistics**.
+2. View your statistics.
+
+<hr>
+
+# Item & Map System
+
+## Item Management
+
+### Purpose
 
 This feature allows users to create, view, edit and delete items.
 
-## Implementation
+### Implementation
 
 Users can create a new item through a dedicated item creation form – submitted data is validated and sent to the backend through the **REST API**. Only logged in users can create items.
 
@@ -57,16 +144,16 @@ Users can see their listed items on the **My Items** page. The items of other us
 
 The item management interface is implemented using **React** and communicates with the **backend** through **REST API** requests.
 
-## Usage
+### Usage
 
-### Creating an item
+#### Creating an item
 
 1. Open the **Items** page or **My Items** page.
 2. Select **Create Item**.
 3. Fill the required fields.
 4. Confirm.
 
-### Editing an Item
+#### Editing an Item
 
 1. Open the **Items** page or **My Items** page.
 2. View one of your items.
@@ -74,7 +161,7 @@ The item management interface is implemented using **React** and communicates wi
 4. Modify the fields as needed.
 5. Save the changes.
 
-### Deleting an Item
+#### Deleting an Item
 
 1. Open the **Items** page or **My Items** page.
 2. Select **Delete**.
@@ -82,13 +169,13 @@ The item management interface is implemented using **React** and communicates wi
 
 <hr>
 
-# Item Search and Filtering
+## Item Search and Filtering
 
-## Purpose
+### Purpose
 
 This feature allows users to search for items based on name and location. Users can search for the nearest available item or all items within a specified distance from a selected location. Search results can also be displayed on the map.
 
-## Implementation
+### Implementation
 
 The item search page is implemented using React. The item list updates dynamically according to the selected filters.
 
@@ -96,7 +183,7 @@ Filtering by name is performed on the client side, while location-based searches
 
 Search results can be transferred to the map page, where only items matching the current search criteria are displayed.
 
-## Usage
+### Usage
 
 1. Open the **Items** page.
 2. Optionally filter items by name.
@@ -107,13 +194,13 @@ Search results can be transferred to the map page, where only items matching the
 
 <hr>
 
-# Map Visualization
+## Map Visualization
 
-## Purpose
+### Purpose
 
 This feature allows users to see items and locations on an interactive map.
 
-## Implementation
+### Implementation
 
 The map is implemented using **React Leaflet**, which is based on the **Leaflet [JavaScript] library**.
 
@@ -125,7 +212,7 @@ The map supports filtering by item name and allows users to enable or disable di
 
 The map can be accessed without authentication.
 
-## Usage
+### Usage
 
 1. Open the **Map** page.
 2. Filter the map if needed.
@@ -133,7 +220,7 @@ The map can be accessed without authentication.
 
 <hr>
 
-# Lending System
+# Lending/Borrowing System
 
 ## Purpose
 
@@ -154,6 +241,14 @@ The current loan status can be seen on the **Loans** page. It also shows all pas
 
 ## Usage
 
+### Lending an Item
+
+1. Open the Loans page.
+2. View the borrow request by selecting Manage.
+3. Propose a suitable meeting point.
+4. Wait for the item to be picked up.
+5. Retrieve the returned item, select the item condition and confirm the return.
+
 ### Borrowing an Item
 
 1. Open the Items page.
@@ -163,92 +258,3 @@ The current loan status can be seen on the **Loans** page. It also shows all pas
 5. Wait for the lender to accept the request.
 6. Pick up the item and set the loan status to active on the Loans page.
 7. After use return the item and set the loan status to returned.
-
-### Lending an Item
-
-1. Open the Loans page.
-2. View the borrow request by selecting Manage.
-3. Propose a suitable meeting point.
-4. Wait for the item to be picked up.
-5. Retrieve the returned item, select the item condition and confirm the return.
-
-<hr>
-
-# User Authentication
-
-## Purpose
-
-This feature provides **<u>secure</u> user registration**, **login**, and **logout** functionality.
-
-## Implementation
-
-Registration is performed through a registration form; submitted data is validated by the **backend**, which then creates a **new user account**.
-
-As a common security practice, **password hashes** are stored inside database, and **hash verification** is done upon **logging in procedure**.
-
-Users can log in using their own **identifier** (username or email address) and **password**; credentials are validated by the **backend**. After a successful login, the system issues a **JWT token** that is used to authenticate subsequent requests, due to certain pages and functionalities being accessible only to **authenticated users**.
-
-When a user logs out, the **JWT token** is removed and access to protected resources is revoked.
-
-<hr>
-
-## Usage
-
-### Registration
-
-1. Open the Menu dropdown and select **Register**.
-2. Enter a username, email address, password, first name, and last name.
-3. The system validates the submitted information.
-4. After successful registration, the user is redirected to the **Login** page.
-
-### Login
-
-1. Open the Menu dropdown and select **Login**.
-2. Enter a username/email address and password.
-3. The system validates the submitted credentials.
-4. After a successful login, the user is redirected to the **Home** page.
-* The user can log out at any time through the **Profile Menu**.
-
-<hr>
-
-# User Profile & Identity Management
-
-## Purpose
-
-This feature allows users to view and modify their profile information; users can update their **profile information** (first and last name) as well as **identity information** (username, email address, and password) – users can also permanently delete their account.
-
-## Implementation
-
-The profile management page is implemented using **React**; profile & identity information can be modified through a set of forms – when a user attempts to delete their account, a confirmation dialog is displayed.
-
-Profile & identity updates and account deletion are performed through **REST API** requests to the backend; before changes are saved, the system validates the submitted information. User data is updated dynamically after successful changes.
-
-## Usage
-
-1. Open the Menu dropdown and select **Profile**.
-2. Modify any profile fields as needed.
-3. Save the changes.
-* The user can delete the account at any time through the **Profile Menu**.
-
-<hr>
-
-# Statistics Visualization
-
-## Purpose
-
-This feature allows users to review their statistics using data visualizations – users can view information about their items and loans using data charts.
-
-## Implementation
-
-The **Statistics page** provides users with an overview of information related to their items, loans, and reputation – data charts are used to present this information in a more intuitive manner.
-
-Item condition statistics are displayed using a bar chart; loan statistics for both lending and borrowing activities are displayed using donut charts, while the ratio of active and completed loans is presented using a pie chart.
-
-Each chart includes a legend explaining the displayed categories – if no data is available, the chart displays a "No Data" message instead.
-
-Data visualizations are implemented using the **D3.js [JavaScript] library**.
-
-## Usage
-
-1. Open the **Profile Menu** dropdown and select **Statistics**.
-2. View your statistics.
